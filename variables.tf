@@ -35,6 +35,10 @@ Optional:
             - query_strings_allowed_list (optional)
         - maximum_ttl (optional)
         - minimum_ttl (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -76,6 +80,11 @@ EOT
       }))
       maximum_ttl = optional(number)
       minimum_ttl = optional(number)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {

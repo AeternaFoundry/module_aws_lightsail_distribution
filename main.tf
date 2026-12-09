@@ -59,5 +59,14 @@ resource "aws_lightsail_distribution" "lightsail_distributions" {
       minimum_ttl = cache_behavior_settings.value.minimum_ttl
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
